@@ -1,0 +1,275 @@
+.todo-section {
+  background: #fff;
+  padding: 20rpx;
+  margin-top: 20rpx;
+  border-radius: 12rpx;
+}
+
+.todo-item {
+  padding: 16rpx;
+  margin-bottom: 12rpx;
+  background: #e0f7fa;
+  border-left: 6rpx solid #00796b;
+  border-radius: 8rpx;
+}
+
+.todo-date {
+  font-size: 24rpx;
+  color: #00695c;
+}
+
+.todo-desc {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #004d40;
+  margin-top: 6rpx;
+}
+
+.todo-empty {
+  color: #999;
+  font-style: italic;
+  margin: 12rpx 0;
+}
+
+.add-todo-btn {
+  margin-top: 20rpx;
+  padding: 20rpx;
+  background-color: #aed581;
+  color: #33691e;
+  text-align: center;
+  font-weight: bold;
+  border-radius: 12rpx;
+}
+
+.weather-alert-section {
+  background-color: #fff8e1;
+  margin-top: 20rpx;
+  padding: 24rpx;
+  border-radius: 16rpx;
+}
+
+.alert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.alert-card {
+  padding: 20rpx;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  line-height: 1.6;
+  box-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+/* 不同预警类型对应不同配色 */
+.alert-card.storm {
+  background-color: #e3f2fd;
+  border-left: 8rpx solid #2196f3;
+  color: #0d47a1;
+}
+
+.alert-card.heat {
+  background-color: #ffebee;
+  border-left: 8rpx solid #e53935;
+  color: #b71c1c;
+}
+
+.alert-card.migration {
+  background-color: #e8f5e9;
+  border-left: 8rpx solid #43a047;
+  color: #1b5e20;
+}
+
+.alert-type {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.alert-content {
+  font-size: 24rpx;
+}
+
+/* 地块虫情卡片整体容器 */
+.field-status-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+/* 单个地块信息卡片 */
+.field-status-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f9fbe7;
+  padding: 20rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.05);
+  border-left: 8rpx solid #8bc34a;
+}
+
+/* 地块名称 */
+.field-name {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 600;
+}
+
+/* 虫情严重程度徽章 */
+.severity-badge {
+  font-size: 26rpx;
+  font-weight: bold;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  text-align: center;
+  min-width: 120rpx;
+}
+
+/* 各等级颜色 */
+.severity-badge.Mild {
+  background-color: #d0f0c0;
+  color: #2e7d32;
+}
+
+.severity-badge.Middle {
+  background-color: #ffe082;
+  color: #ef6c00;
+}
+
+.severity-badge.Hard {
+  background-color: #ffcdd2;
+  color: #c62828;
+}
+
+.container {
+  padding: 24rpx;
+  font-size: 28rpx;
+  background-color: #f5f5f5;
+}
+.video-container {
+  width: 100%;
+  margin-top: 24rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 6rpx 12rpx rgba(0, 0, 0, 0.15);
+}
+
+.video-player {
+  width: 98%;
+  height: 240rpx;
+  border-radius: 16rpx;
+  background-color: #000;
+  object-fit: cover;
+  display: block;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  background-color: #4caf50;
+  color: white;
+  padding: 20rpx;
+  border-radius: 12rpx;
+}
+
+.calendar-section,
+.warning-info,
+.medication-section,
+.attention-section,
+.science-section {
+  background: white;
+  margin-top: 20rpx;
+  padding: 24rpx;
+  border-radius: 16rpx;
+}
+/* 在对应的 WXSS 文件中 */
+.calendar-header {
+  display: flex;
+  align-items: center;
+}
+
+.lunar {
+  font-size: 16px;
+}
+
+.date {
+  font-size: 16px;
+  margin-left: 20rpx; /* 设置你需要的间距大小 */
+}
+
+.section-title {
+  font-weight: bold;
+  font-size: 30rpx;
+  margin-bottom: 16rpx;
+}
+
+.calendar-placeholder {
+  height: 240rpx;
+  background: #e3f2fd;
+  border-radius: 12rpx;
+  text-align: center;
+  line-height: 240rpx;
+  margin: 16rpx 0;
+}
+
+.push-info .tag {
+  display: inline-block;
+  background: #dcedc8;
+  margin: 6rpx 12rpx 6rpx 0;
+  padding: 6rpx 16rpx;
+  border-radius: 18rpx;
+  color: #33691e;
+  font-weight: bold;
+}
+
+.tip {
+  color: #607d8b;
+  margin-top: 12rpx;
+}
+
+.tag-group .tag {
+  display: inline-block;
+  margin: 8rpx 12rpx 8rpx 0;
+  background: #e0e0e0;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  color: #333;
+}
+
+.warning-text,
+.attention-text {
+  color: #333;
+  line-height: 1.6;
+}
+
+.warning-red {
+  color: red;
+  margin-top: 12rpx;
+  font-weight: bold;
+}
+
+.knowledge-list {
+  display: flex;
+  gap: 16rpx;
+}
+
+.knowledge-img {
+  width: 48%;
+  height: 450rpx;
+  border-radius: 12rpx;
+}
+.calendar-picker {
+  margin-top: 16rpx;
+  background: #f0f4c3;
+  padding: 20rpx;
+  border-radius: 12rpx;
+}
+
+.picker-display {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #33691e;
+}

@@ -1,0 +1,31 @@
+<view class="container">
+
+<view class="top-bg"></view>
+
+<view class="card form-card">
+  <view class="section-title">编辑地块信息</view>
+
+  <view class="form-item">
+    <text class="label">地块名称：</text>
+    <input class="input" placeholder="请输入地块名称" value="{{name}}" bindinput="onInputName"/>
+  </view>
+
+  <view class="form-item">
+    <text class="label">位置信息：</text>
+    <input class="input" placeholder="请输入位置" value="{{location}}" bindinput="onInputLocation"/>
+  </view>
+
+  <view class="form-item">
+    <text class="label">作物种类：</text>
+    <input class="input" placeholder="请输入作物名称" value="{{crop}}" bindinput="onInputCrop"/>
+  </view>
+
+  <view class="form-item">
+    <text class="label">生长期：</text>
+    <input class="input" placeholder="例如：30天" value="{{growthStage}}" bindinput="onInputStage"/>
+  </view>
+
+  <button class="save-btn" bindtap="onSave">保存地块</button>
+</view>
+
+</view>

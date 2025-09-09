@@ -1,0 +1,130 @@
+<view class="container">
+
+<!-- 顶部信息栏 -->
+<view class="top-bar">
+  <text class="region">{{region}}</text>
+  <text class="weather">{{weather}}</text>
+</view>
+
+<!-- 日历模块 -->
+<view class="calendar-section">
+  <view class="calendar-header">
+  <text class="lunar">{{lunar}}</text>
+  <text class="date">{{date}}</text>
+</view>
+  <view class="calendar-picker">
+  <picker mode="date" value="{{date}}" bindchange="onDateChange">
+    <view class="picker-display">📅 当前选择：{{date}}</view>
+  </picker>
+</view>
+
+  <view class="push-info">
+    <block wx:for="{{pushTags}}" wx:key="index">
+      <text class="tag">{{item}}</text>
+    </block>
+    <view class="tip">{{tip}}</view>
+  </view>
+</view>
+<!-- 代办事项展示 -->
+<view class="todo-section">
+  <view class="section-title">📌 待办事项</view>
+  <block wx:if="{{todos.length > 0}}">
+    <block wx:for="{{todos}}" wx:key="index">
+      <view class="todo-item">
+        <text class="todo-date">{{item.date}}</text>
+        <text class="todo-desc">{{item.content}}</text>
+      </view>
+    </block>
+  </block>
+  <block wx:else>
+    <view class="todo-empty">暂无事项，点击下方添加</view>
+  </block>
+</view>
+
+<!-- 添加事项按钮 -->
+<view class="add-todo-btn" bindtap="onAddTodo">
+  ➕ 添加事项
+</view>
+
+<!-- 虫情预警 -->
+<view class="warning-info">
+<!-- 地块虫情总览 -->
+<view class="field-pest-overview">
+  <view class="section-title">地块虫情总览</view>
+  <view class="field-status-list">
+    <block wx:for="{{fieldPestStatus}}" wx:key="index">
+      <view class="field-status-card">
+        <text class="field-name">{{item.name}}</text>
+        <text class="severity-badge {{item.level}}">{{item.level}}</text>
+      </view>
+    </block>
+  </view>
+</view>
+
+
+  <view class="section-title">当前防治信息</view>
+  <view class="warning-text">{{warning}}</view>
+</view>
+<!-- 气象预警模块 -->
+<view class="weather-alert-section">
+  <view class="section-title">气象预警</view>
+  <view class="alert-list">
+    <block wx:for="{{weatherAlerts}}" wx:key="index">
+      <view class="alert-card {{item.type}}">
+        <text class="alert-type">⚠ {{item.type}}</text>
+        <text class="alert-content">{{item.message}}</text>
+      </view>
+    </block>
+  </view>
+</view>
+
+<!-- 药剂推荐 -->
+<view class="medication-section">
+  <view class="section-title">防治纹枯病和稻瘟病</view>
+  <view class="tag-group">
+    <block wx:for="{{medicine1}}" wx:key="index">
+      <text class="tag">{{item}}</text>
+    </block>
+  </view>
+
+  <view class="section-title">防治稻纵卷叶螟、飞虱</view>
+  <view class="tag-group">
+    <block wx:for="{{medicine2}}" wx:key="index">
+      <text class="tag">{{item}}</text>
+    </block>
+  </view>
+
+  <view class="warning-red">请勿混配碱性药剂，避免药害。</view>
+</view>
+
+<!-- 注意事项 -->
+<view class="attention-section">
+  <view class="section-title">注意事项</view>
+  <view class="attention-text">{{attention}}</view>
+  <view class="warning-red">安全间隔期7天，采收前不得施药。</view>
+</view>
+
+<!-- 科普知识图文 -->
+<view class="science-section">
+  <view class="section-title">科普知识</view>
+  <view class="knowledge-list">
+    <block wx:for="{{scienceImages}}" wx:key="index">
+      <image src="{{item}}" class="knowledge-img" mode="aspectFill" />
+    </block>
+  </view>
+
+   <!-- 单个视频 -->
+   <view class="video-container">
+    <video
+      src="https://v-data.hinews.cn/vod/20231010/0582733a7326c32f75ae83fdea28711a_1280x720.mp4"
+      controls
+      class="video-player"
+      autoplay="{{false}}"
+      initial-time="0"
+      loop="{{false}}"
+      muted="{{false}}"
+      show-center-play-btn="{{true}}"
+    ></video>
+  </view>
+</view>
+</view>

@@ -1,0 +1,72 @@
+<view class="container">
+
+<!-- 顶部背景 -->
+<view class="top-bg"></view>
+
+<!-- 用户信息卡片 -->
+<view class="card user-card">
+  <image class="avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" />
+  <view class="nickname">
+    {{userInfo.nickName || '点击登录'}}
+  </view>
+  <button class="login-btn" wx:if="!userInfo.nickName" bindtap="onLogin">
+  登录
+</button>
+
+</view>
+
+<!-- 用户详细信息卡片 -->
+<view class="card">
+  <view class="section-title">用户信息</view>
+
+  <view class="info-item">
+    <text class="label">农场位置：</text>
+    <text class="content">{{userInfo.farmLocation || '未填写'}}</text>
+  </view>
+
+  <view class="info-item">
+    <text class="label">消息数量：</text>
+    <text class="content">{{userInfo.messageCount || 0}}</text>
+  </view>
+
+  <view class="info-item">
+    <text class="label">满意评分：</text>
+    <text class="content">{{userInfo.satisfaction || '未评分'}}</text>
+  </view>
+
+  <view class="info-item">
+    <text class="label">反馈：</text>
+    <text class="content">{{userInfo.feedback || '暂无反馈'}}</text>
+  </view>
+
+  <button class="edit-btn" bindtap="editUserInfo">完善 / 修改信息</button>
+  <button class="edit-btn" bindtap="goToPlotManager">我的地块管理</button>
+
+</view>
+
+<!-- 联系我们卡片 -->
+<view class="card">
+  <view class="section-title">联系我们</view>
+
+  <view class="info-item">
+    <text class="label">电话：</text>
+    <text class="content" bindtap="callPhone">400-123-4567</text>
+  </view>
+
+  <view class="info-item">
+    <text class="label">邮箱：</text>
+    <text class="content">contact@yourcompany.com</text>
+  </view>
+
+  <view class="info-item">
+    <text class="label">地址：</text>
+    <text class="content" bindtap="openMap">南京市玄武区卫岗一号</text>
+  </view>
+
+  <view class="info-item">
+    <text class="label">微信：</text>
+    <text class="content">your_wechat_id</text>
+  </view>
+</view>
+
+</view>

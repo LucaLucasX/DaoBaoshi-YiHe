@@ -1,0 +1,116 @@
+<view class="container">
+  <!-- 顶部选择器 -->
+  <view class="selector-container">
+    <picker bindchange="bindRegionChange" value="{{regionIndex}}" range="{{regions}}">
+      <view class="selector-item">
+        <text>地区：{{regions[regionIndex]}}</text>
+        <text class="arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+  <!-- 地区选择器下方新增 -->
+<view class="selector-container">
+  <picker bindchange="bindFieldChange" value="{{fieldIndex}}" range="{{fieldNames}}">
+    <view class="selector-item">
+      <text>田块：{{fieldNames[fieldIndex]}}</text>
+      <text class="arrow">▼</text>
+    </view>
+  </picker>
+</view>
+
+<view class="map-container" style="position:relative; width:100%; height:600rpx;">
+  <map
+  id="map"
+  longitude="{{mapCenter.lng}}" latitude="{{mapCenter.lat}}" scale="14"
+  style="width: 100%; height: 600rpx;"
+  show-location
+  markers="{{fieldMarkers}}"
+  circles="{{heatCircles}}"
+/>
+</view>
+
+
+
+  <!-- 统计卡片 -->
+  <scroll-view scroll-y="true" class="statistics-scroll">
+    <!-- 虫害占比饼图 -->
+    <view class="stat-card">
+      <view class="card-title">虫害侵染占比</view>
+      <view class="chart-container">
+        <canvas canvas-id="pestPieChart" class="chart-canvas"></canvas>
+      </view>
+      <view class="chart-legend">
+        <block wx:for="{{pestLegend}}" wx:key="name">
+          <view class="legend-item">
+            <view class="legend-color" style="background-color: {{item.color}}"></view>
+            <view class="legend-name">{{item.name}}: {{item.percentage}}%</view>
+          </view>
+        </block>
+      </view>
+    </view>
+    
+    <!-- 虫害损失曲线 -->
+    <view class="stat-card">
+      <view class="card-title">虫害损失曲线 (万元)</view>
+      <view class="chart-container">
+        <canvas canvas-id="lossLineChart" class="chart-canvas"></canvas>
+      </view>
+      <view class="chart-legend">
+        <block wx:for="{{lossLegend}}" wx:key="name">
+          <view class="legend-item">
+            <view class="legend-color" style="background-color: {{item.color}}"></view>
+            <view class="legend-name">{{item.name}}</view>
+          </view>
+        </block>
+      </view>
+    </view>
+    
+    <!-- 防治成效曲线 -->
+    <view class="stat-card">
+      <view class="card-title">防治成效曲线 (万元)</view>
+      <view class="chart-container">
+        <canvas canvas-id="effectLineChart" class="chart-canvas"></canvas>
+      </view>
+      <view class="chart-legend">
+        <block wx:for="{{effectLegend}}" wx:key="name">
+          <view class="legend-item">
+            <view class="legend-color" style="background-color: {{item.color}}"></view>
+            <view class="legend-name">{{item.name}}</view>
+          </view>
+        </block>
+      </view>
+    </view>
+    
+    <!-- 用户注册情况 -->
+    <view class="stat-card">
+      <view class="card-title">用户注册情况</view>
+      <view class="chart-container">
+        <canvas canvas-id="userPieChart" class="chart-canvas"></canvas>
+      </view>
+      <view class="chart-legend">
+        <block wx:for="{{userLegend}}" wx:key="name">
+          <view class="legend-item">
+            <view class="legend-color" style="background-color: {{item.color}}"></view>
+            <view class="legend-name">{{item.name}}: {{item.count}}人 ({{item.percentage}}%)</view>
+          </view>
+        </block>
+      </view>
+    </view>
+    
+    <!-- 水稻品种分布 -->
+    <view class="stat-card">
+      <view class="card-title">水稻品种分布 (公顷)</view>
+      <view class="chart-container">
+        <canvas canvas-id="ricePieChart" class="chart-canvas"></canvas>
+      </view>
+      <view class="chart-legend">
+        <block wx:for="{{riceLegend}}" wx:key="name">
+          <view class="legend-item">
+            <view class="legend-color" style="background-color: {{item.color}}"></view>
+            <view class="legend-name">{{item.name}}: {{item.area}}公顷 ({{item.percentage}}%)</view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,44 @@
+<view class="container">
+  <view class="header">
+    <view class="title">虫害预测预警</view>
+    <view class="region-selector">
+      <picker bindchange="bindRegionChange" value="{{regionIndex}}" range="{{regions}}">
+        <view class="picker">
+          当前选择：{{regions[regionIndex]}} <text class="arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+  
+  <view class="chart-container">
+    <view class="chart-title">
+      <text>{{regions[regionIndex]}}近30天及未来5天虫害趋势</text>
+    </view>
+    <view class="chart-tabs">
+      <view class="tab {{activeTab === 'area' ? 'active' : ''}}" bindtap="switchTab" data-tab="area">侵染面积</view>
+      <view class="tab {{activeTab === 'level' ? 'active' : ''}}" bindtap="switchTab" data-tab="level">侵染程度</view>
+    </view>
+    <view class="chart-wrapper">
+      <canvas wx:if="{{activeTab === 'area'}}" canvas-id="chartArea" class="canvas"></canvas>
+      <canvas wx:if="{{activeTab === 'level'}}" canvas-id="chartLevel" class="canvas"></canvas>
+    </view>
+  </view>
+  
+  <view class="warning-info">
+    <view class="info-title">预警信息</view>
+    <view class="info-content">
+      <view class="info-item">
+        <view class="item-title">当前风险等级：</view>
+        <view class="risk-level risk-{{warningData.riskLevel}}">{{warningData.riskLevelText}}</view>
+      </view>
+      <view class="info-item">
+        <view class="item-title">主要虫害：</view>
+        <view class="item-content">{{warningData.mainPests}}</view>
+      </view>
+      <view class="info-item">
+        <view class="item-title">防治建议：</view>
+        <view class="item-content">{{warningData.suggestion}}</view>
+      </view>
+    </view>
+  </view>
+</view>

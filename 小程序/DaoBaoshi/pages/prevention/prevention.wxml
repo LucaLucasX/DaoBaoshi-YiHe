@@ -1,0 +1,108 @@
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-container">
+    <input class="search-input" placeholder="输入虫害类型搜索" bindinput="onSearchInput" value="{{searchKeyword}}"/>
+    <button class="search-btn" bindtap="onSearch">搜索</button>
+  </view>
+  
+  <!-- 筛选区域 -->
+  <view class="filter-container">
+    <picker bindchange="bindRegionChange" value="{{regionIndex}}" range="{{regions}}">
+      <view class="filter-item">
+        <text>地区：{{regions[regionIndex]}}</text>
+        <text class="arrow">▼</text>
+      </view>
+    </picker>
+    <picker bindchange="bindYearChange" value="{{yearIndex}}" range="{{years}}">
+      <view class="filter-item">
+        <text>年份：{{years[yearIndex]}}</text>
+        <text class="arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+  
+  <!-- 防治信息列表 -->
+  <view class="prevention-list">
+    <block wx:for="{{filteredPreventionData}}" wx:key="id">
+      <view class="prevention-item {{item.status === 'pending' ? 'pending' : ''}}">
+        <view class="item-header">
+          <view class="item-title">{{item.pestType}}</view>
+          <view class="item-badge {{item.status === 'pending' ? 'badge-pending' : 'badge-approved'}}">
+            {{item.status === 'pending' ? '待审核' : '已审核'}}
+          </view>
+        </view>
+        <view class="item-info">
+          <view class="info-row">
+            <text class="label">时间：</text>
+            <text class="value">{{item.date}}</text>
+          </view>
+          <view class="info-row">
+            <text class="label">地点：</text>
+            <text class="value">{{item.location}}</text>
+          </view>
+          <view class="info-row">
+            <text class="label">严重程度：</text>
+            <text class="value">{{item.severity}}</text>
+          </view>
+          <view class="info-row">
+            <text class="label">防治措施：</text>
+            <text class="value">{{item.measures}}</text>
+          </view>
+          <view class="info-row">
+            <text class="label">防治效果：</text>
+            <text class="value">{{item.effect}}</text>
+          </view>
+          <view class="info-row">
+            <text class="label">发布者：</text>
+            <text class="value">{{item.publisher}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+  
+  <!-- 添加按钮 -->
+  <view class="add-btn" bindtap="showAddForm">+</view>
+  
+  <!-- 添加防治信息表单 -->
+  <view class="form-container" wx:if="{{showForm}}">
+    <view class="form-mask" bindtap="hideAddForm"></view>
+    <view class="form-content">
+      <view class="form-header">
+        <text class="form-title">发布防治信息</text>
+        <text class="form-close" bindtap="hideAddForm">×</text>
+      </view>
+      <view class="form-body">
+        <view class="form-item">
+          <text class="form-label">虫害类型：</text>
+          <input class="form-input" placeholder="请输入虫害类型" bindinput="onFormInput" data-field="pestType" value="{{formData.pestType}}"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label">发生地点：</text>
+          <input class="form-input" placeholder="请输入发生地点" bindinput="onFormInput" data-field="location" value="{{formData.location}}"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label">严重程度：</text>
+          <picker bindchange="bindSeverityChange" value="{{severityIndex}}" range="{{severityLevels}}">
+            <view class="form-picker">
+              {{severityLevels[severityIndex] || '请选择严重程度'}}
+            </view>
+          </picker>
+        </view>
+        <view class="form-item">
+          <text class="form-label">防治措施：</text>
+          <textarea class="form-textarea" placeholder="请输入采取的防治措施" bindinput="onFormInput" data-field="measures" value="{{formData.measures}}"></textarea>
+        </view>
+        <view class="form-item">
+          <text class="form-label">防治效果：</text>
+          <picker bindchange="bindEffectChange" value="{{effectIndex}}" range="{{effectLevels}}">
+            <view class="form-picker">
+              {{effectLevels[effectIndex] || '请选择防治效果'}}
+            </view>
+          </picker>
+        </view>
+        <button class="form-submit" bindtap="submitForm">提交</button>
+      </view>
+    </view>
+  </view>
+</view>

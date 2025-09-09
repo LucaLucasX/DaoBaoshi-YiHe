@@ -1,0 +1,8 @@
+function splitPhoneNumber(str){
+    if(str.length!=11)return str
+    return str.slice(0,3)+'-'+str.slice(3,6)+'-'+str.slice(6,11)
+}
+
+module.exports={
+  splitPhoneNumber:splitPhoneNumber
+}

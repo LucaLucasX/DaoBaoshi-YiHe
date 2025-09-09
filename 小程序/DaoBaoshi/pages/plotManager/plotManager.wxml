@@ -1,0 +1,28 @@
+<view class="container">
+
+<view class="top-bg"></view>
+
+<view class="section-title">我的地块</view>
+
+<block wx:if="{{plots.length > 0}}">
+  <block wx:for="{{plots}}" wx:key="name">
+    <view class="card plot-card">
+      <view class="plot-name">{{item.name}}</view>
+      <view class="info-line"><text class="label">位置：</text>{{item.location}}</view>
+      <view class="info-line"><text class="label">作物：</text>{{item.crop}}</view>
+      <view class="info-line"><text class="label">生长期：</text>{{item.growthStage}}</view>
+      <view class="info-line"><text class="label">二维码：</text>{{item.qrCode || '未绑定'}}</view>
+
+      <view class="btn-group">
+        <button class="small-btn blue" bindtap="editPlot" data-index="{{index}}">编辑</button>
+        <button class="small-btn green" bindtap="bindQRCode" data-index="{{index}}">绑定二维码</button>
+      </view>
+    </view>
+  </block>
+</block>
+
+<view wx:else class="empty">暂无地块信息</view>
+
+<button class="add-btn" bindtap="addPlot">+ 添加地块</button>
+
+</view>

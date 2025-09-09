@@ -1,0 +1,59 @@
+<view class="container">
+  <view class="form-container">
+    <view class="form-group">
+      <view class="form-label">标题 <text class="required">*</text></view>
+      <input class="form-input" placeholder="请输入文章标题" value="{{formData.title}}" bindinput="inputTitle"></input>
+    </view>
+    
+    <view class="form-group">
+      <view class="form-label">作者 <text class="required">*</text></view>
+      <input class="form-input" placeholder="请输入作者姓名" value="{{formData.author}}" bindinput="inputAuthor"></input>
+    </view>
+    
+    <view class="form-group">
+      <view class="form-label">摘要 <text class="required">*</text></view>
+      <textarea class="form-textarea" placeholder="请输入文章摘要" value="{{formData.summary}}" bindinput="inputSummary" maxlength="200"></textarea>
+    </view>
+    
+    <view class="form-group">
+      <view class="form-label">标签 <text class="required">*</text></view>
+      <view class="tags-container">
+        <view 
+          wx:for="{{allTags}}" 
+          wx:key="index" 
+          class="tag {{selectedTags[item] ? 'active' : ''}}" 
+          bindtap="toggleTag" 
+          data-tag="{{item}}"
+        >{{item}}</view>
+      </view>
+    </view>
+    
+    <view class="form-group">
+      <view class="form-label">配图</view>
+      <view class="image-upload">
+        <view class="upload-box" bindtap="chooseImage" wx:if="{{!imagePath}}">
+          <image class="upload-icon" src="../../images/upload-icon.png" mode="aspectFit"></image>
+          <text>点击上传图片</text>
+        </view>
+        <view class="image-preview" wx:else>
+          <image src="{{imagePath}}" mode="aspectFill"></image>
+          <view class="delete-btn" bindtap="deleteImage">×</view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="form-group">
+      <view class="form-label">内容 <text class="required">*</text></view>
+      <textarea class="form-textarea content" placeholder="请输入文章内容" value="{{formData.content}}" bindinput="inputContent"></textarea>
+    </view>
+    
+    <view class="form-tips">
+      <text>提示：上传的资料将进入审核状态，审核通过后才会显示在知识库中</text>
+    </view>
+    
+    <view class="form-actions">
+      <button class="cancel-btn" bindtap="goBack">取消</button>
+      <button class="submit-btn" bindtap="submitForm" disabled="{{submitting}}">提交</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,77 @@
+<view class="container">
+  <!-- 地图 -->
+  <map
+    class="map"
+    latitude="{{latitude}}"
+    longitude="{{longitude}}"
+    scale="11"
+    show-location
+    enable-3D
+  ></map>
+
+  <!-- 城市选择 -->
+  <view class="city-bar">
+    <picker mode="selector" range="{{cities}}" bindchange="onCityChange">
+      <view class="picker-text">当前城市：{{currentCity}}</view>
+    </picker>
+  </view>
+
+  <!-- 数据面板 -->
+  <view class="stats-panel">
+    <view class="stat-box">
+      <view class="stat-title">注册农户</view>
+      <view class="stat-value">{{stats.farmers}}</view>
+    </view>
+    <view class="stat-box">
+      <view class="stat-title">专家数量</view>
+      <view class="stat-value">{{stats.experts}}</view>
+    </view>
+    <view class="stat-box">
+      <view class="stat-title">信息总数</view>
+      <view class="stat-value">{{stats.answers}}</view>
+    </view>
+  </view>
+
+  <view class="functions">
+  <view class="func-card" bindtap="goToPrevention">
+  <image src="../../images/bg1.jpg" class="card-bg" mode="cover"></image>
+  <view class="bg-mask"></view>
+  <view class="card-text">防治信息</view>
+  </view>
+
+
+  <view class="func-card" bindtap="goToWarning">
+  <image src="../../images/bg2.jpg" class="card-bg" mode="cover"></image>
+  <view class="bg-mask"></view>
+  <view class="card-text">预测预警</view>
+  </view>
+
+
+  <view class="func-card" bindtap="goToAnswer">
+    <image src="../../images/bg3.jpg" class="card-bg" mode="cover"></image>
+    <view class="bg-mask"></view>
+    <view class="card-text">答疑中心</view>
+  </view>
+
+  <view class="func-card" bindtap="goTostatistic">
+    <image src="../../images/bg4.jpg" class="card-bg" mode="cover"></image>
+    <view class="bg-mask"></view>
+    <view class="card-text">数据统计</view>
+  </view>
+
+  <view class="func-card" bindtap="goToDetection">
+  <image src="../../images/bg5.jpg" class="card-bg" mode="cover"></image>
+  <view class="bg-mask"></view>
+  <view class="card-text">智能检病</view>
+  </view>
+
+  <view class="func-card" bindtap="goToKnowledge">
+  <image src="../../images/bg6.jpg" class="card-bg" mode="cover"></image>
+  <view class="bg-mask"></view>
+  <view class="card-text">领域知识</view>
+</view>
+
+
+</view>
+
+</view>

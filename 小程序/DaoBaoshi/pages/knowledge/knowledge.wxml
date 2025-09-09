@@ -1,0 +1,49 @@
+<view class="container">
+  <!-- 顶部搜索和筛选区 -->
+  <view class="search-filter-container">
+    <view class="search-box">
+      <input class="search-input" placeholder="搜索知识" bindinput="onSearchInput" value="{{searchKeyword}}"/>
+      <view class="search-btn" bindtap="onSearch">
+        <image class="search-icon" src="../../images/search-icon.png" mode="aspectFit"></image>
+      </view>
+    </view>
+    
+    <view class="filter-container">
+      <scroll-view scroll-x="true" class="tag-scroll">
+        <view class="tag {{selectedTag === 'all' ? 'active' : ''}}" bindtap="selectTag" data-tag="all">全部</view>
+        <view wx:for="{{tags}}" wx:key="index" class="tag {{selectedTag === item ? 'active' : ''}}" bindtap="selectTag" data-tag="{{item}}">{{item}}</view>
+      </scroll-view>
+    </view>
+  </view>
+  
+  <!-- 文章列表 -->
+  <view class="article-list">
+    <block wx:if="{{filteredArticles.length > 0}}">
+      <view wx:for="{{filteredArticles}}" wx:key="id" class="article-item" bindtap="viewArticle" data-id="{{item.id}}">
+        <view class="article-content">
+          <view class="article-title">{{item.title}}</view>
+          <view class="article-info">
+            <text class="article-author">{{item.author}}</text>
+            <text class="article-date">{{item.date}}</text>
+          </view>
+          <view class="article-summary">{{item.summary}}</view>
+          <view class="article-tags">
+            <view wx:for="{{item.tags}}" wx:for-item="tag" wx:key="index" class="article-tag">{{tag}}</view>
+          </view>
+        </view>
+        <view class="article-image" wx:if="{{item.image}}">
+          <image src="{{item.image}}" mode="aspectFill"></image>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="empty-tip">
+      <image class="empty-icon" src="../../images/empty-icon.png" mode="aspectFit"></image>
+      <text>暂无相关知识</text>
+    </view>
+  </view>
+  
+  <!-- 上传按钮 -->
+  <view class="upload-btn" bindtap="goToUpload">
+    <image class="upload-icon" src="../../images/add-icon.png" mode="aspectFit"></image>
+  </view>
+</view>

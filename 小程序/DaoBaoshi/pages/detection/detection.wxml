@@ -1,0 +1,111 @@
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <view class="title">水稻虫害智能识别</view>
+    <view class="subtitle">上传水稻图片，智能识别虫害类型</view>
+  </view>
+  
+  <!-- 图片上传区域 -->
+  <view class="upload-container">
+    <view class="upload-box" bindtap="chooseImage" wx:if="{{!imagePath}}">
+      <image class="upload-icon" src="../../images/upload-icon.png" mode="aspectFit"></image>
+      <view class="upload-text">点击上传图片</view>
+      <view class="upload-tips">支持拍照或从相册选择</view>
+    </view>
+    
+    <view class="image-container" wx:if="{{imagePath}}">
+      <image class="uploaded-image" src="{{imagePath}}" mode="aspectFit"></image>
+      <view class="image-actions">
+        <button class="action-btn" bindtap="chooseImage">重新上传</button>
+        <button class="action-btn primary" bindtap="detectPest">开始识别</button>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 识别结果区域 -->
+  <view class="result-container" wx:if="{{detectionResult}}">
+    <view class="result-header">
+      <view class="result-title">识别结果</view>
+      <view class="result-time">{{detectionTime}}</view>
+    </view>
+    
+    <view class="result-content">
+      <view class="result-item">
+        <view class="item-label">虫害类型：</view>
+        <view class="item-value">{{detectionResult.pestType}}</view>
+      </view>
+      
+      <view class="result-item">
+        <view class="item-label">严重程度：</view>
+        <view class="item-value">
+          <text class="severity-level severity-{{detectionResult.severityLevel}}">{{detectionResult.severity}}</text>
+        </view>
+      </view>
+      
+      <view class="result-item">
+        <view class="item-label">可信度：</view>
+        <view class="item-value">{{detectionResult.confidence}}%</view>
+      </view>
+      
+      <view class="result-item description">
+        <view class="item-label">虫害描述：</view>
+        <view class="item-value">{{detectionResult.description}}</view>
+      </view>
+      
+      <view class="result-item description">
+        <view class="item-label">防治建议：</view>
+        <view class="item-value">{{detectionResult.suggestion}}</view>
+      </view>
+    </view>
+  </view>
+    <!-- 顶部标题 -->
+    <view class="header">
+    <view class="title">热成像虫口密度评估</view>
+    <view class="subtitle">上传图片，分析虫口密度</view>
+  </view>
+<!-- 热成像图片上传 -->
+<view class="upload-container">
+
+  <view class="upload-box" bindtap="chooseThermalImage" wx:if="{{!thermalImagePath}}">
+    <image class="upload-icon" src="../../images/thermal-icon.png" mode="aspectFit"></image>
+    <view class="upload-text">点击上传热成像图片</view>
+    <view class="upload-tips">用于虫口密度热力评估</view>
+  </view>
+
+  <view class="image-container" wx:if="{{thermalImagePath}}">
+    <image class="uploaded-image" src="{{thermalImagePath}}" mode="aspectFit"></image>
+    <view class="image-actions">
+      <button class="action-btn" bindtap="chooseThermalImage">重新上传</button>
+      <button class="action-btn primary" bindtap="detectThermal">开始评估</button>
+    </view>
+  </view>
+</view>
+
+<!-- 热成像识别结果 -->
+<view class="result-container" wx:if="{{thermalResult}}">
+  <view class="result-title">虫口密度评估</view>
+  <view class="result-content">
+    <view class="result-item">
+      <view class="item-label">虫口数量：</view>
+      <view class="item-value">{{thermalResult.count}} 个</view>
+    </view>
+
+    <view class="result-item">
+      <view class="item-label">密度等级：</view>
+      <view class="item-value">
+        <text class="severity-level severity-{{thermalResult.densityLevel}}">{{thermalResult.densityText}}</text>
+      </view>
+    </view>
+
+    <view class="result-item description">
+      <view class="item-label">分析说明：</view>
+      <view class="item-value">{{thermalResult.analysis}}</view>
+    </view>
+  </view>
+</view>
+
+  <!-- 底部提示 -->
+  <view class="footer">
+    <view class="footer-text">提示：图片越清晰，识别结果越准确</view>
+  </view>
+</view>

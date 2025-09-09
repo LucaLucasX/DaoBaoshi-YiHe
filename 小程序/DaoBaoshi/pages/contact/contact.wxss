@@ -1,0 +1,101 @@
+.container {
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.6), rgba(240, 248, 255, 0.95));
+  min-height: 100vh;
+  padding: 40rpx 30rpx;
+}
+
+/* 顶部背景装饰 */
+.top-bg {
+  height: 240rpx;
+  background: linear-gradient(135deg, #7bdff2, #b2f7ef);
+  border-bottom-left-radius: 60rpx;
+  border-bottom-right-radius: 60rpx;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+/* 卡片通用样式 */
+.card {
+  position: relative;
+  background-color: #fff;
+  border-radius: 24rpx;
+  padding: 40rpx;
+  margin-top: 40rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+}
+
+/* 用户卡片额外居中样式 */
+.user-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 100rpx;
+}
+
+.avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  margin-bottom: 20rpx;
+  box-shadow: 0 6rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.nickname {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.login-btn {
+  background-color: #07c160;
+  color: #fff;
+  border-radius: 50rpx;
+  padding: 16rpx 60rpx;
+  font-size: 30rpx;
+  margin-top: 10rpx;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #444;
+  margin-bottom: 30rpx;
+  border-left: 8rpx solid #07c160;
+  padding-left: 20rpx;
+}
+
+.info-item {
+  display: flex;
+  margin-bottom: 30rpx;
+  align-items: center;
+}
+
+.label {
+  width: 160rpx;
+  font-weight: 600;
+  font-size: 30rpx;
+  color: #555;
+}
+
+.content {
+  font-size: 30rpx;
+  color: #333;
+  flex: 1;
+  word-break: break-word;
+}
+
+.content:active {
+  color: #07c160;
+}
+
+.edit-btn {
+  margin-top: 20rpx;
+  background-color: #409eff;
+  color: #fff;
+  border-radius: 50rpx;
+  padding: 16rpx 40rpx;
+  font-size: 28rpx;
+}

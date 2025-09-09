@@ -1,0 +1,104 @@
+.container {
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.7), #eaf6f6);
+  min-height: 100vh;
+  padding: 40rpx 30rpx;
+}
+
+.top-bg {
+  height: 200rpx;
+  background: linear-gradient(135deg, #7bdff2, #b2f7ef);
+  border-bottom-left-radius: 60rpx;
+  border-bottom-right-radius: 60rpx;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.card {
+  background-color: #fff;
+  border-radius: 24rpx;
+  padding: 40rpx;
+  margin-top: 200rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #444;
+  margin-bottom: 40rpx;
+  border-left: 8rpx solid #07c160;
+  padding-left: 20rpx;
+}
+
+.form-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.label {
+  width: 140rpx;
+  font-weight: 600;
+  font-size: 30rpx;
+  color: #555;
+}
+
+.input {
+  flex: 1;
+  height: 60rpx;
+  border: 2rpx solid #07c160;
+  border-radius: 16rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.textarea {
+  flex: 1;
+  height: 120rpx;
+  border: 2rpx solid #07c160;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  color: #333;
+  resize: none;
+}
+
+.readonly {
+  flex: 1;
+  font-size: 28rpx;
+  color: #999;
+  padding-left: 10rpx;
+}
+
+.picker {
+  flex: 1;
+  height: 60rpx;
+  line-height: 60rpx;
+  border: 2rpx solid #07c160;
+  border-radius: 16rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  color: #333;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.arrow {
+  font-size: 24rpx;
+  color: #888;
+}
+
+.save-btn {
+  margin-top: 40rpx;
+  width: 100%;
+  background-color: #07c160;
+  color: white;
+  font-size: 32rpx;
+  font-weight: 600;
+  border-radius: 50rpx;
+  padding: 20rpx 0;
+}

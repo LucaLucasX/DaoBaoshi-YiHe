@@ -1,0 +1,48 @@
+<view class="container">
+  <scroll-view scroll-y="true" class="chat-box">
+    <block wx:for="{{messages}}" wx:key="index">
+      <view class="message-row {{item.role}}">
+        <block wx:if="{{item.role == 'assistant'}}">
+          <image class="avatar" src="/images/bot.png" />
+          <view class="message-content">
+            <text class="name">小益</text>
+            <view class="bubble">{{item.content}}</view>
+          </view>
+        </block>
+        <block wx:if="{{item.role == 'user'}}">
+          <view class="message-content user-content">
+            <text class="name">你</text>
+            <view class="bubble">{{item.content}}</view>
+          </view>
+        </block>
+      </view>
+    </block>
+  </scroll-view>
+<!-- 热门问答推荐 -->
+<view class="faq-section">
+  <view class="section-title">🌟 热门问答</view>
+  <block wx:for="{{faqList}}" wx:key="index">
+    <view class="faq-item" bindtap="handleFAQTap" data-content="{{item}}">
+      <text class="faq-text">▸ {{item}}</text>
+    </view>
+  </block>
+</view>
+
+<!-- 专家在线咨询 -->
+<view class="expert-section">
+  <view class="section-title">👨‍⚕️ 专家在线咨询</view>
+  <view class="expert-info">
+    <image class="expert-avatar" src="/images/add-icon.png" />
+    <view class="expert-details">
+      <view class="expert-name">👩‍🌾 李教授 | 病虫害防治专家</view>
+      <view class="expert-time">📅 周一至周五 9:00 - 17:00</view>
+    </view>
+    <button class="expert-btn" bindtap="goToExpert">立即预约</button>
+  </view>
+</view>
+
+  <view class="input-area">
+    <input class="text-input" placeholder="请输入内容..." bindinput="onInput" value="{{inputValue}}" />
+    <button class="send-btn" bindtap="sendMessage">发送</button>
+  </view>
+</view>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>智能问答系统</title>
+<link rel="stylesheet" type="text/css" href="css/index.css">
+<style type="text/css">
+*{
+	margin: 0;
+	padding: 0;}
+</style>
+
+</head>
+<body>
+
+	<div class="wrap">
+		<div class="wid_1820">
+
+			<div class="header">
+				<p class="tmtext"></p>
+				<p>
+					<span class="hefont">智能问答系统</span>
+				</p>
+				
+			</div>
+					
+			<div class="baner">
+				<h2><a class="jybt">指导手册</a></h2>
+				<h2><a class="wbgl">发病率曲线</a></h2>
+				<h2><a class="kbbt">主导虫害</a></h2>
+				<h2><a href="../DataBrowsing/China/China.html">总览</a></h2>
+				<h2><a href="../Forecast/DataForecast.html">预测</a></h2>
+				<h2><a href="../Welcome/Welcome.html">首页</a></h2>
+			</div>
+
+			<div class="content content1"> 
+				<p class="ctitle"></p>
+				<div class="cznl">
+
+					<!-- 关键代码 -->
+
+					
+					<div id="pie1" class="echart_div pie1"></div>
+					<div id="pie2" class="echart_div pie2"></div>
+					<div class="piebt piebt1">南方主流病害</div>
+					<div class="piebt piebt2">北方主流病害</div>
+
+
+					
+                    <!-- 结构图模块 -->
+					<div id="guanxi" class="echart_div guanxi"></div>
+					<div class="gxlist tb"><h3>虫害防治指南</h3>
+						<div class="sanlianbt"><a href="WordCloud.html">虫害防治热点</a></div>
+						<ul>
+							<a href="http://www.zzys.moa.gov.cn/gzdt/202205/t20220526_6400573.htm">
+								<li>水稻重大害虫综合防治指导意见</li>
+							</a>
+							<a href="http://www.natesc.moa.gov.cn/">
+								<li>国家农业技术推广服务中心虫情预警</li>
+							</a>
+							<a href="http://www.agri.cn/V20/ZX/sjny/201904/t20190418_6177338.htm">
+								<li>水稻主要害虫绿色防控技术指南</li>
+							</a>
+							<a href="http://www.zzys.moa.gov.cn/nybmh/nybmh_cgzs/">
+								<li>水稻虫害防治典型案例集</li>
+							</a>
+							<a href="http://www.natesc.moa.gov.cn/zxpd/nybhzn/">
+								<li>水稻害虫生物防治技术规程</li>
+							</a>
+							<a href="http://www.zzys.moa.gov.cn/nybmh/nybmh_jszd/">
+								<li>水稻重要害虫图谱及识别要点</li>
+							</a>
+							<a href="http://www.natesc.moa.gov.cn/zxpd/nyzj/index.htm">
+								<li>水稻虫害专家在线问答平台</li>
+							</a>
+							<a href="http://www.zzys.moa.gov.cn/gzdt/202204/t20220412_6399083.htm">
+								<li>水稻虫害统防统治技术指导</li>
+							</a>
+							<a href="http://www.natesc.moa.gov.cn/zxpd/nybhzn/201904/t20190418_6177348.htm">
+								<li>水稻虫害农药减量控害技术方案</li>
+							</a>
+							<a href="http://www.zzys.moa.gov.cn/nybmh/nybmh_jxjy/">
+								<li>水稻虫情监测与预警系统使用指南</li>
+							</a>
+							<a href="http://www.natesc.moa.gov.cn/zxpd/gbzn/">
+								<li>水稻虫害防治用药指导原则</li>
+							</a>
+						</ul>
+					</div>
+
+					<!-- 碳交易行情 -->
+					<div class="jydt">
+						<!-- 统计图 -->
+						<div class="lins1" id = "lins1"></div>						
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+</body>
+</html>
+
+<script src="libs/jquery-1.12.4.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="libs/echarts.min.js" type="text/javascript" charset="utf-8"></script>
+
+<!-- 发散图ecahrt -->
+<script src="http://echarts.baidu.com/build/dist/echarts.js"></script>
+<script src="js/index.js" type="text/javascript" charset="utf-8"></script>
+<script src="js/sanlian.js"></script>
+<script>
+
+	$(function(){
+		var titme1="";
+		
+		$(".baner a").click(function(){
+		
+			$(".baner a").removeClass("ahover");
+			$(".cznl>div").css("display","none");
+			$(".cznl").css("display","block");
+			var chartid = $(this).attr("class");
+
+			if(chartid === "jybt"){
+				$(".ctitle").html("智能问答服务");
+				$("#guanxi,.gxlist").css("display","block");
+			}
+			else if(chartid === "wbgl"){
+				$(".jydt").css("display","block");
+				var lins1 = echarts.init(document.getElementById('lins1'));
+				lins1.setOption(option1);
+				$(".ctitle").html("各省市发病率曲线");
+			}
+			
+			else if(chartid === "kbbt"){
+				$(".ctitle").html("主流虫害品种");
+				$("#pie1,.piebt").css("display","block");
+				$("#pie2,.piebt").css("display","block");
+				var myChart2 = echarts.init(document.getElementById('pie1'));
+				var myChart3 = echarts.init(document.getElementById('pie2'));
+      			myChart2.setOption(option2);
+      			myChart3.setOption(option22);
+			}
+			
+			$(this).addClass("ahover");
+			
+			
+		})
+		var address = window.location.href;
+		if(address.split("?")[1] == "1"){
+			$(".wbgl").click();
+			//window.location.href = "index.html";
+			   		var url = window.location.href;
+					url = url.split('?')[0];
+			        window.history.pushState({}, 0, url);
+		}
+		else{
+			$(".baner .jybt").click();
+		}
+		
+	})
+</script>

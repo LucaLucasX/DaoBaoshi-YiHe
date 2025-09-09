@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+   
+  },
+  "navigationBarTitleText": "小益对话助手",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#efefef",
+  "backgroundTextStyle":"dark"
+}

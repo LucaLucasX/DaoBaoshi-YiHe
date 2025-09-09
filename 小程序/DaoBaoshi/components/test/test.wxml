@@ -1,0 +1,10 @@
+<!--components/test/test.wxml-->
+<text>components/test/test.wxml</text>
+<button bind:tap="Addcount">点我加一</button>
+<view>{{n1}}+{{n2}}={{sum}}</view>
+<button bind:tap="Addn1">n1加一</button>
+<button bind:tap="Addn2">n2加一</button>
+<view style="background-color: rgb({{fullcolor}})" class="colorBox">颜色是:{{fullcolor}}</view>
+<button size="mini" type="primary" bind:tap="changeR">R</button>
+<button size="mini" type="default" bind:tap="changeG">G</button>
+<button size="mini" type="warn" bind:tap="changeB">B</button>

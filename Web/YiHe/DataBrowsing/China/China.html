@@ -1,0 +1,107 @@
+﻿<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>数据总览</title>
+<script type="text/javascript" src="js/jquery.js"></script>
+<script type="text/javascript" src="js/echarts.min.js"></script>
+<script type="text/javascript" src="js/china.js"></script>
+<script type="text/javascript" src="js/map.js"></script>
+<script type="text/javascript" src="js/js.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+	<div class="head clearfix">
+		<h1 class="pulll_left">水稻虫害可视化设计</h1>
+		<div class="menu menu2 pulll_left">
+			<ul>      
+				<li><a href="../../Forecast/DataForecast.html">预测</a></li>
+				<li><a href="../../CarbonDioxide/CarbonDioxide.html">指导</a></li>
+				<li><a href="../../Welcome/Welcome.html">首页</a></li>
+			</ul>
+		</div>		
+	</div>
+
+	<div class="mainbox">
+		<ul class="clearfix nav1">
+			<li style="width: 22%">
+				<div class="box">
+					<div class="tit">数据总览</div>
+					<div class="boxnav" style="height: 330px;">
+						<div class="yqlist">
+				            <ul class="clearfix">
+				                <li>
+				                	<div class="yq" id="yq">55</div>
+				                	<span>虫害发生城镇数量</span>
+				                </li>
+				                <li>
+				                	<div class="yq">41</div>
+				                	<span>轻度虫害发生城镇数量</span>
+				                </li>
+				                <li>
+				                	<div class="yq">13</div>
+				                	<span>中度虫害发生城镇数量</span>
+				                </li>
+				                <li>
+				                	<div class="yq">2</div>
+				                	<span>严重虫害发生城镇数量</span>
+				                </li>
+				    		</ul>
+		    			</div>
+					</div>
+				</div>
+				<div class="box">
+					<div class="tit">历年水稻产量</div>
+					<div><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;单位：万吨</div>
+					<div class="boxnav" style="height: ;">
+						<div class="" style="height: 368px" id="echart2">
+						</div>
+					</div>
+				</div>
+			</li>
+
+			<li style="width: 56%">
+				<div class="box">
+					<div class="boxnav mapc" style="height: 550px; position: relative">
+						<div class="map" id="map"></div>
+					</div>
+				</div>
+
+				<div class="box">
+					<div class="tit">水稻年产量与病害造成损失
+						<!-- <a href="javacript:;">&nbsp;&nbsp;&nbsp;2013&nbsp;</a> -->
+            			<!-- <a href="javacript:;">&nbsp;&nbsp;2014&nbsp;</a> -->
+            			<a href="javacript:;">&nbsp;&nbsp;2015&nbsp;</a>
+            			<a href="javacript:;">&nbsp;&nbsp;2016&nbsp;</a>
+            			<a href="javacript:;">&nbsp;&nbsp;2017&nbsp;</a>
+            			<a href="javacript:;">&nbsp;&nbsp;2018&nbsp;</a>
+            			<a href="javacript:;">&nbsp;&nbsp;2019&nbsp;</a>
+            			<a href="javacript:;">&nbsp;&nbsp;2020&nbsp;</a>
+            			<a href="javacript:;">&nbsp;&nbsp;2021&nbsp;</a>
+            			<a href="javacript:;">&nbsp;&nbsp;2022&nbsp;</a>
+            			<a href="javacript:;">&nbsp;&nbsp;2023&nbsp;</a>
+            			<a href="javacript:;">&nbsp;&nbsp;2024&nbsp;</a>
+            			<!-- <a href="javacript:;">&nbsp2021&nbsp</a> -->
+						<div class="boxnav" style="height: 250px;"  id="echart3">
+					</div>
+				</div>
+			</li>
+
+			<li style="width: 22%">
+				<div class="box">
+					<div class="tit">历年水稻种植总面积</div>
+					<div class="boxnav" id="echart4" style="height: 200px;"></div>
+				</div>
+				<div class="box">
+					<div class="tit">我国水稻发展现状雷达图</div>
+					<div class="boxnav" style="height: 250px;" id="echart5" ></div>
+				</div>
+				<div class="box">
+					<div class="tit">水稻品种种植占比</div>
+					<div class="boxnav" style="height: 250px;" id="echart6"></div>
+				</div>
+			</li>
+		</ul>
+	</div>
+</body>
+</html>

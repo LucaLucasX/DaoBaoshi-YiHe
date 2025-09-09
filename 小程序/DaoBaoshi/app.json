@@ -1,0 +1,64 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/message/message",
+    "pages/contact/contact",
+    "pages/manage/manage",
+    "pages/editUserInfo/editUserInfo",
+    "pages/warning/warning",
+    "pages/prevention/prevention",
+    "pages/statistics/statistics",
+    "pages/detection/detection",
+    "pages/knowledge/knowledge",
+    "pages/upload/upload",
+    "pages/webview/webview",
+    "pages/plotManager/plotManager",
+    "pages/editPlot/editPlot"
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "稻保士",
+    "navigationBarBackgroundColor": "#24D26B"
+  },
+  "tabBar": {
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "iconPath": "/images/tabs/home.png",
+        "selectedIconPath": "/images/tabs/home-active.png",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/manage/manage",
+        "iconPath": "/images/tabs/message.png",
+        "selectedIconPath": "/images/tabs/message-active.png",
+        "text": "管理"
+      },
+      {
+        "pagePath": "pages/contact/contact",
+        "iconPath": "/images/tabs/contact.png",
+        "selectedIconPath": "/images/tabs/contact-active.png",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "usingComponents": {
+    "mytest1": "/components/test/test",
+    "mytest2": "/components/test1/test1"
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "您的位置信息将用于获取当前天气信息"
+    },
+    "scope.userInfo": {
+      "desc": "用于展示用户信息"
+    }
+  }
+}

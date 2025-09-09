@@ -1,0 +1,40 @@
+<view class="container">
+
+<view class="top-bg"></view>
+
+<view class="card form-card">
+  <view class="section-title">完善用户信息</view>
+
+  <!-- 农场位置 -->
+  <view class="form-item">
+    <text class="label">农场位置：</text>
+    <input class="input" placeholder="请输入农场位置" value="{{farmLocation}}" bindinput="onInputFarmLocation" />
+  </view>
+
+  <!-- 消息数量（只读） -->
+  <view class="form-item">
+    <text class="label">消息数量：</text>
+    <text class="readonly">{{messageCount}}</text>
+  </view>
+
+  <!-- 满意度评分 -->
+  <view class="form-item">
+    <text class="label">满意评分：</text>
+    <picker mode="selector" range="{{satisfactionOptions}}" value="{{satisfactionIndex}}" bindchange="onSatisfactionChange">
+      <view class="picker">
+        {{satisfactionOptions[satisfactionIndex] || '请选择满意度'}}
+        <text class="arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 反馈意见 -->
+  <view class="form-item">
+    <text class="label">反馈意见：</text>
+    <textarea class="textarea" placeholder="请输入您的反馈" value="{{feedback}}" bindinput="onInputFeedback" />
+  </view>
+
+  <button class="save-btn" bindtap="onSave">保存</button>
+</view>
+
+</view>

@@ -1,0 +1,170 @@
+.faq-section, .expert-section {
+  background: #fff;
+  margin: 20rpx;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  color: #333;
+}
+
+.faq-item {
+  padding: 20rpx 0;
+  border-bottom: 1px solid #eee;
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+}
+
+.faq-text {
+  font-size: 28rpx;
+  color: #007aff;
+}
+
+/* 专家咨询样式 */
+.expert-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.expert-avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+.expert-details {
+  flex: 1;
+}
+
+.expert-name {
+  font-size: 28rpx;
+  color: #444;
+  font-weight: 500;
+}
+
+.expert-time {
+  font-size: 24rpx;
+  color: #888;
+  margin-top: 8rpx;
+}
+
+.expert-btn {
+  background-color: #07c160;
+  color: #fff;
+  border-radius: 24rpx;
+  padding: 10rpx 24rpx;
+  font-size: 26rpx;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f7f7f7;
+}
+
+.chat-box {
+  flex: 1;
+  padding: 24rpx;
+  overflow-y: auto;
+}
+
+.message-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 32rpx;
+  padding: 0 0rpx;
+}
+
+.message-row.assistant {
+  flex-direction: row;
+}
+
+.message-row.user {
+  flex-direction: row-reverse;
+  justify-content: flex-start;  /* 不要太靠右 */
+  padding-right: 60rpx;         /* 控制右侧缩进 */
+}
+
+
+.avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  margin: 0 16rpx;
+}
+
+.message-content {
+  max-width: 70%;
+  display: flex;
+  flex-direction: column;
+}
+
+.user-content {
+  align-items: flex-end;
+}
+
+.name {
+  font-size: 24rpx;
+  color: #888;
+  margin-bottom: 8rpx;
+}
+
+.bubble {
+  padding: 20rpx 28rpx;
+  font-size: 30rpx;
+  border-radius: 24rpx;
+  word-break: break-word;
+  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.user .bubble {
+  background: linear-gradient(to right, #a0e75a, #68d391);
+  color: white;
+  border-bottom-right-radius: 0;
+}
+
+.assistant .bubble {
+  background: white;
+  color: #333;
+  border-bottom-left-radius: 0;
+}
+
+.input-area {
+  display: flex;
+  padding: 20rpx;
+  border-top: 1px solid #ddd;
+  background-color: #fff;
+  align-items: center;
+}
+
+.text-input {
+  flex: 4; /* 增大flex比例让输入框占据更多空间 */
+  border: 1px solid #ccc;
+  border-radius: 30rpx;
+  padding: 16rpx 24rpx;
+  background-color: #f2f2f2;
+  font-size: 28rpx;
+  min-width: 0; /* 防止flex项目溢出 */
+}
+
+.send-btn {
+  flex: 1; /* 固定比例让按钮变短 */
+  margin-left: 20rpx;
+  background-color: #07c160;
+  color: white;
+  border-radius: 30rpx;
+  padding: 16rpx 20rpx; /* 减少水平padding */
+  font-size: 28rpx;
+  font-weight: bold;
+  white-space: nowrap; /* 防止文字换行 */
+}
